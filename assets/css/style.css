@@ -1374,3 +1374,25 @@ em { color: inherit; }
 .home .hero-media .main { aspect-ratio: 4 / 5; }
 .home .hero-media .float { aspect-ratio: 3 / 2; width: 62%; left: -40%; bottom: -6%; }
 @media (max-width: 860px) { .home .hero-media .float { width: 56%; left: -10%; bottom: -10%; } }
+
+/* =========================================================
+   Contact: φόρμα για PR, collabs, χονδρική
+   ========================================================= */
+.contact-wrap { max-width: 720px; }
+.contact-form { display: grid; gap: 22px; background: var(--ivory); padding: clamp(28px, 4vw, 52px); border: 1px solid var(--line); }
+.contact-form .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.contact-form label { display: grid; gap: 8px; font-size: .74rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
+.contact-form .opt { text-transform: none; letter-spacing: 0; font-weight: 300; color: var(--muted); }
+.contact-form input, .contact-form select, .contact-form textarea {
+  font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--ink);
+  width: 100%; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+}
+.contact-form textarea { resize: vertical; min-height: 140px; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+.contact-form .btn { justify-self: start; cursor: pointer; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-note { font-size: .9rem; color: var(--muted); }
+.form-note a { text-decoration: underline; }
+.form-note a:hover { color: var(--accent); }
+@media (max-width: 640px) { .contact-form .field-row { grid-template-columns: 1fr; } .contact-form .btn { justify-self: stretch; } }

@@ -24,7 +24,7 @@ WAVE_LINES = """<svg class="wave-lines" viewBox="0 0 1440 320" preserveAspectRat
       <path d="M-20,254 C240,164 460,344 760,234 C1040,134 1220,214 1460,154" stroke-width="1.2" opacity=".55"/>
     </svg>"""
 
-NAV = [("index.html", "Home"), ("about.html", "About"), ("collection.html", "Collection"), ("orders.html", "Orders"), ("customers.html", "Customers"), ("events.html", "Events")]
+NAV = [("index.html", "Home"), ("about.html", "About"), ("collection.html", "Collection"), ("orders.html", "Orders"), ("customers.html", "Customers"), ("events.html", "Events"), ("contact.html", "Contact")]
 
 def head(title, desc, image="N4"):
     full = "Home | Zircon Zone" if title is None else f"{title} | Zircon Zone"
