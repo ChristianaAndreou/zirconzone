@@ -78,13 +78,13 @@
 
     <section class="section section--paper">
       <div class="container contact-wrap">
-        <form class="contact-form reveal" action="https://formsubmit.co/zirconzonejewelry@gmail.com" method="POST">
-          <!-- FormSubmit: στέλνει τα μηνύματα στο email. Την 1η φορά θέλει ενεργοποίηση από το email επιβεβαίωσης. -->
-          <input type="hidden" name="_subject" value="New message from the Zircon Zone website">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://christianaandreou.github.io/zirconzone/">
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <form class="contact-form reveal" action="https://api.web3forms.com/submit" method="POST">
+          <!-- Web3Forms: στέλνει τα μηνύματα στο zirconzonejewelry@gmail.com -->
+          <input type="hidden" name="access_key" value="69339ce0-4a4e-4c32-b00c-d8c5c5044359">
+          <input type="hidden" name="subject" value="New message from the Zircon Zone website">
+          <input type="hidden" name="from_name" value="Zircon Zone website">
+          <input type="hidden" name="redirect" value="https://christianaandreou.github.io/zirconzone/">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div class="field-row">
             <label>Username / Brand name<input type="text" name="name" autocomplete="name" required></label>
@@ -92,7 +92,7 @@
           </div>
           <label><span>Instagram / TikTok <span class="opt">(optional)</span></span><input type="text" name="social_handle" placeholder="@username"></label>
           <label>Subject
-            <select name="subject" required>
+            <select name="topic" required>
               <option value="" disabled selected>Choose a topic</option>
               <option>PR / Influencer</option>
               <option>Collaboration</option>
@@ -120,7 +120,7 @@
   </footer>
   <script src="assets/js/main.js?v=86"></script>
   <script>
-    // Στέλνει τη φόρμα στο παρασκήνιο, ώστε να μη βγαίνει η σελίδα του FormSubmit,
+    // Στέλνει τη φόρμα στο παρασκήνιο (Web3Forms), χωρίς να φεύγει από τη σελίδα,
     // και μετά γυρίζει τον επισκέπτη στην αρχική σελίδα του site.
     (function () {
       const form = document.querySelector('.contact-form');
@@ -130,14 +130,14 @@
       const btn = form.querySelector('button[type="submit"]');
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (form.querySelector('[name="_honey"]').value) return;
+        if (form.querySelector('[name="botcheck"]').checked) return;
         btn.disabled = true; btn.textContent = 'Sending…';
         try {
-          const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          const res = await fetch(form.action, {
             method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
           });
           const data = await res.json().catch(() => ({}));
-          if (res.ok && String(data.success) === 'true') {
+          if (res.ok && data.success) {
             form.reset();
             status.textContent = 'Thank you! Your message has been sent. Taking you back to the homepage…';
             status.className = 'form-status ok';
