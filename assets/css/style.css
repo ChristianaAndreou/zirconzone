@@ -1396,3 +1396,7 @@ em { color: inherit; }
 .form-note a { text-decoration: underline; }
 .form-note a:hover { color: var(--accent); }
 @media (max-width: 640px) { .contact-form .field-row { grid-template-columns: 1fr; } .contact-form .btn { justify-self: stretch; } }
+.form-status:empty { display: none; }
+.form-status { font-size: .95rem; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.form-status.err { border-color: #b3261e; background: #fbeaea; }
+.contact-form .btn[disabled] { opacity: .6; cursor: wait; }

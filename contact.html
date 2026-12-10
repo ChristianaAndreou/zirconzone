@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=1308">
+  <link rel="stylesheet" href="assets/css/style.css?v=1309">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-80L94WF2SH"></script>
@@ -83,7 +83,7 @@
           <input type="hidden" name="_subject" value="New message from the Zircon Zone website">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://christianaandreou.github.io/zirconzone/thanks.html">
+          <input type="hidden" name="_next" value="https://christianaandreou.github.io/zirconzone/">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div class="field-row">
@@ -102,6 +102,7 @@
           </label>
           <label>Message<textarea name="message" rows="6" required></textarea></label>
           <button type="submit" class="btn">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
           <p class="form-note">For orders, the fastest way is a DM on <a href="https://www.instagram.com/zirconzone" target="_blank" rel="noopener">Instagram</a>. You can also email us at <a href="mailto:zirconzonejewelry@gmail.com">zirconzonejewelry@gmail.com</a>.</p>
         </form>
       </div>
@@ -118,6 +119,38 @@
     <p>© 2026 Zircon Zone. All rights reserved.</p>
   </footer>
   <script src="assets/js/main.js?v=86"></script>
+  <script>
+    // Στέλνει τη φόρμα στο παρασκήνιο, ώστε να μη βγαίνει η σελίδα του FormSubmit,
+    // και μετά γυρίζει τον επισκέπτη στην αρχική σελίδα του site.
+    (function () {
+      const form = document.querySelector('.contact-form');
+      if (!form || !window.fetch) return;
+      const HOME = 'https://christianaandreou.github.io/zirconzone/';
+      const status = form.querySelector('.form-status');
+      const btn = form.querySelector('button[type="submit"]');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (form.querySelector('[name="_honey"]').value) return;
+        btn.disabled = true; btn.textContent = 'Sending…';
+        try {
+          const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+            method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && String(data.success) === 'true') {
+            form.reset();
+            status.textContent = 'Thank you! Your message has been sent. Taking you back to the homepage…';
+            status.className = 'form-status ok';
+            setTimeout(() => { window.location.href = HOME; }, 2500);
+          } else { throw new Error(data.message || 'failed'); }
+        } catch (err) {
+          status.textContent = 'Something went wrong. Please try again, or email us at zirconzonejewelry@gmail.com.';
+          status.className = 'form-status err';
+          btn.disabled = false; btn.textContent = 'Send message';
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
