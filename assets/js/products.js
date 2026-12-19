@@ -38,8 +38,8 @@ const PRODUCTS = [
   { id: "necklace-3", name: "Golden Heart Locket", price: 15, category: "Necklaces", images: ["N3N", "N3", "N2"] },
   { id: "necklace-4", name: "Classic Snake Chain", price: 15, category: "Necklaces", images: ["N7", "N8"] },
   { id: "necklace-5", name: "Evil Eye Necklace", price: 14, category: "Necklaces", images: ["NM", "N9"] },
-  { id: "necklace-6", name: "Two-Tone Link Chain", price: 8, category: "Necklaces", images: ["N5"] },
-  { id: "necklace-7", name: "Two-Tone Bar Chain", price: 8, category: "Necklaces", images: ["N6"] },
+  { id: "necklace-6", name: "Two-Tone Link Chain", price: 10, category: "Necklaces", images: ["N5"] },
+  { id: "necklace-7", name: "Two-Tone Bar Chain", price: 10, category: "Necklaces", images: ["N6"] },
 
   { id: "earrings-1", name: "Emerald Heart Drops", price: 14, category: "Earrings", images: ["E1E", "E1"] },
   { id: "earrings-2", name: "Cascade Fringe Earrings", price: 22, category: "Earrings", images: ["E43", "E44"] },
